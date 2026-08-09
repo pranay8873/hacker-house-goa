@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HH Goa 2026 · Frame Generator</title>
+  <meta name="description" content="Build your HH Goa 2026 ID frame — upload a photo, add your name & stack, get a shareable badge in seconds. #FrameInGoa">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌴</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-palm" aria-hidden="true">🌴</span>
+      <span class="brand-hh">HH</span>
+      <span class="brand-goa">GOA</span>
+      <span class="brand-year">2026</span>
+    </div>
+    <p class="tagline">HACKER HOUSE GOA · 28–31 OCT 2026 · GOA, INDIA</p>
+    <p class="hosted">hosted by 2:47pm Studio</p>
+  </header>
+
+  <main class="layout">
+
+    <!-- ============ Controls ============ -->
+    <section class="panel controls-panel">
+      <div class="panel-head">
+        <h1>Build your frame</h1>
+        <p>Upload a photo, add your details, and grab a shareable HH Goa 2026 badge. Takes seconds.</p>
+      </div>
+
+      <div class="mode-switch" role="group" aria-label="Frame mode">
+        <button type="button" class="mode-btn active" data-mode="single" aria-pressed="true">Solo</button>
+        <button type="button" class="mode-btn" data-mode="team" aria-pressed="false">Team</button>
+      </div>
+
+      <div id="memberCards" class="member-cards"><!-- rendered by app.js --></div>
+
+      <div class="actions">
+        <button type="button" id="downloadBtn" class="btn btn-primary" title="Download frame as PNG">⬇&nbsp; Download PNG</button>
+        <button type="button" id="shareBtn" class="btn btn-dark" title="Share your frame on X">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          Share to X
+        </button>
+      </div>
+
+      <p class="hint">🎲 Hit the dice to roll a new Builder Class · Tag it <span class="gold">#FrameInGoa</span></p>
+    </section>
+
+    <!-- ============ Live preview ============ -->
+    <section class="panel preview-panel">
+      <div class="panel-head preview-head">
+        <h2>Live preview</h2>
+        <span class="live-dot" aria-hidden="true"></span>
+      </div>
+      <div class="preview-wrap">
+        <canvas id="frameCanvas" width="1080" height="1350"></canvas>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    🌴 <span class="gold">#FrameInGoa</span> · hhgoa.com · hosted by <strong>2:47pm Studio</strong>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
